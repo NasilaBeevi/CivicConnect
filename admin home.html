@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Administrative Control Center - Civic Connect Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="/static/home/assets/img/favicon.png" rel="icon">
+  <link href="/static/home/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       ROOT VARIABLES & RESET
+       ============================================ */
+    :root {
+      --primary-bg: #0f766e;
+      --secondary-bg: #f5f5dc;
+      --text-color: #333333;
+      --hover-color: #0d5e57;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       HEADER STYLES
+       ============================================ */
+    .header {
+      background-color: var(--primary-bg);
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: var(--secondary-bg);
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .sitename {
+      color: var(--secondary-bg);
+    }
+
+    .logo span {
+      color: var(--secondary-bg);
+    }
+
+    .navmenu ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .navmenu ul li {
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+
+    .navmenu a {
+      color: var(--secondary-bg);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 8px 12px;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .navmenu a:hover {
+      background-color: var(--hover-color);
+      color: var(--white);
+    }
+
+    /* Dropdown Styles */
+    .navmenu .dropdown {
+      position: relative;
+    }
+
+    .navmenu .dropdown > a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .navmenu .dropdown ul {
+      display: none;
+      position: absolute;
+      background-color: var(--primary-bg);
+      min-width: 200px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      border-radius: 6px;
+      padding: 10px 0;
+      top: 100%;
+      left: 0;
+      flex-direction: column;
+      gap: 0;
+      z-index: 1001;
+    }
+
+    .navmenu .dropdown:hover > ul {
+      display: flex;
+    }
+
+    .navmenu .dropdown ul li {
+      padding: 0;
+      width: 100%;
+    }
+
+    .navmenu .dropdown ul a {
+      padding: 10px 20px;
+      width: 100%;
+    }
+
+    .navmenu .dropdown ul a:hover {
+      background-color: var(--hover-color);
+    }
+
+    .toggle-dropdown {
+      font-size: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .navmenu .dropdown:hover .toggle-dropdown {
+      transform: rotate(180deg);
+    }
+
+    /* Mobile Navigation Toggle */
+    .mobile-nav-toggle {
+      color: var(--secondary-bg);
+      font-size: 28px;
+      cursor: pointer;
+      display: none;
+      line-height: 0;
+      transition: 0.5s;
+    }
+
+    /* Logout Button */
+    .btn-getstarted {
+      background-color: var(--secondary-bg);
+      color: var(--primary-bg);
+      padding: 10px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-getstarted:hover {
+      background-color: var(--hover-color);
+      color: var(--secondary-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      position: relative;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 80px;
+      background: linear-gradient(135deg, var(--primary-bg) 0%, var(--hover-color) 100%);
+      overflow: hidden;
+    }
+
+    .hero img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.3;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h2 {
+      color: var(--secondary-bg);
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 span {
+      color: var(--secondary-bg);
+    }
+
+    .hero p {
+      color: var(--secondary-bg);
+      font-size: 20px;
+      margin-bottom: 40px;
+    }
+
+    .icon-box {
+      background-color: rgba(245, 245, 220, 0.95);
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+
+    .icon-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      background-color: var(--secondary-bg);
+    }
+
+    .icon-box i {
+      font-size: 40px;
+      color: var(--primary-bg);
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .icon-box h3 {
+      margin: 0;
+    }
+
+    .icon-box h3 a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* ============================================
+       SECTIONS
+       ============================================ */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title h2 {
+      color: var(--primary-bg);
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-color);
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+
+    /* About Section */
+    #about {
+      background-color: var(--secondary-bg);
+    }
+
+    /* ============================================
+       SERVICES SECTION
+       ============================================ */
+    .service-item {
+      background-color: var(--white);
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 2px solid transparent;
+    }
+
+    .service-item:hover {
+      border-color: var(--primary-bg);
+      transform: translateY(-10px);
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.2);
+    }
+
+    .service-item .icon {
+      background-color: var(--primary-bg);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-item .icon i {
+      color: var(--secondary-bg);
+      font-size: 32px;
+    }
+
+    .service-item h3 {
+      color: var(--primary-bg);
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .service-item h3 a {
+      color: var(--primary-bg);
+      text-decoration: none;
+    }
+
+    .service-item p {
+      color: var(--text-color);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      background-color: var(--primary-bg);
+      color: var(--secondary-bg);
+      padding: 60px 0 30px;
+    }
+
+    .footer a {
+      color: var(--secondary-bg);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: var(--white);
+    }
+
+    .footer h4 {
+      color: var(--secondary-bg);
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .footer-about .logo {
+      margin-bottom: 20px;
+    }
+
+    .footer-contact p {
+      color: var(--secondary-bg);
+      margin-bottom: 8px;
+    }
+
+    .footer-contact strong {
+      color: var(--secondary-bg);
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links i {
+      color: var(--secondary-bg);
+      margin-right: 8px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-links a {
+      background-color: rgba(245, 245, 220, 0.1);
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background-color: var(--secondary-bg);
+      transform: translateY(-3px);
+    }
+
+    .social-links a i {
+      color: var(--secondary-bg);
+    }
+
+    .social-links a:hover i {
+      color: var(--primary-bg);
+    }
+
+    /* Copyright */
+    .copyright {
+      border-top: 1px solid rgba(245, 245, 220, 0.2);
+      padding-top: 30px;
+      margin-top: 40px;
+    }
+
+    .copyright p {
+      color: var(--secondary-bg);
+      margin-bottom: 10px;
+    }
+
+    .copyright .sitename {
+      color: var(--secondary-bg);
+    }
+
+    .credits a {
+      color: var(--secondary-bg);
+    }
+
+    /* ============================================
+       SCROLL TOP BUTTON
+       ============================================ */
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: var(--primary-bg);
+      color: var(--secondary-bg);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    .scroll-top:hover {
+      background-color: var(--hover-color);
+      transform: translateY(-5px);
+    }
+
+    .scroll-top i {
+      color: var(--secondary-bg);
+    }
+
+    /* ============================================
+       RESPONSIVE STYLES
+       ============================================ */
+    @media (max-width: 1199px) {
+      .mobile-nav-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero h2 {
+        font-size: 32px;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        min-height: 400px;
+        margin-top: 60px;
+      }
+
+      .hero h2 {
+        font-size: 24px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .navmenu ul {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+{#      <a href="index.html" class="logo d-flex align-items-center me-auto me-lg-0">#}
+        <h1 class="sitename">CivicConnect</h1>
+        <span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/myapp/admin_view_dept/#services">Department</a></li>
+          <li><a href="/myapp/admin_view_emergency/#services">Emergency</a></li>
+          <li><a href="/myapp/admin_view_officer/#services">Officer</a></li>
+          <li><a href="/myapp/admin_view_user/#services">User</a></li>
+{#          <li><a href="/myapp/admin_view_alerts/#services">Alerts</a></li>#}
+
+          <li class="dropdown">
+            <a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="/myapp/admin_change_password/#services">Change password</a></li>
+              <li><a href="/myapp/admin_view_complaints/#services">Complaints</a></li>
+              <li><a href="/myapp/admin_view_user_feedback/#services">Feedback</a></li>
+              <li><a href="/myapp/admin_verify_akshaya/#services">Verify</a></li>
+            </ul>
+          </li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="/myapp/logout_get/">Logout</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="https://img.freepik.com/free-vector/male-programmer-working-computer-office-wall-with-hanging-reminder-stickers-developer-creating-new-software-interface-coding-programming-system-administrator-designer-character_575670-1159.jpg?t=st=1769756801~exp=1769760401~hmac=e3a269aef3e5ea75a6ea6e55f4ab06bebcf3d778b953dc4896f5a9b83d9bdc4c" alt="">
+
+      <div class="container">
+
+        <div class="row justify-content-center text-center">
+          <div class="col-xl-8 col-lg-10">
+            <h2>Administrative Control Center<span>.</span></h2>
+            <p>Ensure accountability, security, and smooth delivery of civic services.</p>
+          </div>
+        </div>
+
+        <div class="row gy-4 mt-5 justify-content-center">
+          <div class="col-xl-2 col-md-4">
+            <div class="icon-box">
+              <i class="bi bi-building"></i>
+              <h3><a href="/myapp/admin_view_dept/#services">Departments</a></h3>
+            </div>
+          </div>
+          <div class="col-xl-2 col-md-4">
+            <div class="icon-box">
+              <i class="bi bi-exclamation-triangle"></i>
+              <h3><a href="/myapp/admin_view_emergency/#services">Emergency</a></h3>
+            </div>
+          </div>
+          <div class="col-xl-2 col-md-4">
+            <div class="icon-box">
+              <i class="bi bi-shield-check"></i>
+              <h3><a href="/myapp/admin_view_officer/#services">Officers</a></h3>
+            </div>
+          </div>
+          <div class="col-xl-2 col-md-4">
+            <div class="icon-box">
+              <i class="bi bi-people"></i>
+              <h3><a href="/myapp/admin_view_user/#services">Users</a></h3>
+            </div>
+          </div>
+          <div class="col-xl-2 col-md-4">
+            <div class="icon-box">
+              <i class="bi bi-bell"></i>
+              <h3><a href="/myapp/admin_view_alerts/#services">Alerts</a></h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+{#    <section id="about" class="about section">#}
+{#      <div class="container">#}
+{##}
+{#        <div class="row gy-4">#}
+{#          <div class="col-lg-6 order-1 order-lg-2">#}
+{#            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800" class="img-fluid rounded" alt="">#}
+{#          </div>#}
+{#          <div class="col-lg-6 order-2 order-lg-1 content">#}
+{#            <h3 style="color: var(--primary-bg); font-weight: 700;">Comprehensive Admin Control</h3>#}
+{#            <p class="fst-italic">#}
+{#              Manage all aspects of your system from a single, unified dashboard.#}
+{#            </p>#}
+{#            <ul>#}
+{#              <li><i class="bi bi-check2-all" style="color: var(--primary-bg);"></i> <span>Monitor department activities and performance</span></li>#}
+{#              <li><i class="bi bi-check2-all" style="color: var(--primary-bg);"></i> <span>Handle emergency situations with quick response tools</span></li>#}
+{#              <li><i class="bi bi-check2-all" style="color: var(--primary-bg);"></i> <span>Oversee officer assignments and user management with complete transparency</span></li>#}
+{#            </ul>#}
+{#            <p>#}
+{#              Our admin panel provides you with all the tools necessary to efficiently manage your operations, track performance, and ensure smooth functioning across all departments.#}
+{#            </p>#}
+{#          </div>#}
+{#        </div>#}
+{##}
+{#      </div>#}
+{#    </section><!-- /About Section -->#}
+
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+
+          {% block body %}
+      {% endblock %}
+
+
+      <div class="container section-title">
+        <h2>Admin Services</h2>
+        <p>Explore Our Management Tools</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-building"></i>
+              </div>
+              <a href="/myapp/admin_view_dept/#services" class="stretched-link">
+                <h3>Department Management</h3>
+              </a>
+              <p>View, add, edit, and manage all departments within your organization. Track department performance and resources.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-exclamation-triangle"></i>
+              </div>
+              <a href="/myapp/admin_view_emergency/#services" class="stretched-link">
+                <h3>Emergency Response</h3>
+              </a>
+              <p>Monitor and manage emergency situations. Quick access to emergency protocols and response teams.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <a href="/myapp/admin_view_officer/#services" class="stretched-link">
+                <h3>Officer Administration</h3>
+              </a>
+              <p>Manage officer profiles, assignments, and performance tracking. Ensure proper staffing across all departments.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <a href="/myapp/admin_view_user/#services" class="stretched-link">
+                <h3>User Management</h3>
+              </a>
+              <p>Control user access, permissions, and profiles. Monitor user activity and maintain system security.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-bell"></i>
+              </div>
+              <a href="/myapp/admin_view_alerts/#services" class="stretched-link">
+                <h3>Alert System</h3>
+              </a>
+              <p>View and manage system alerts and notifications. Stay informed about critical events and updates.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="bi bi-chat-left-text"></i>
+              </div>
+              <a href="/myapp/admin_view_complaints/#services" class="stretched-link">
+                <h3>Complaint Handling</h3>
+              </a>
+              <p>Review and process user complaints. Track resolution status and maintain quality service standards.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /Services Section -->
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="footer-top">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 footer-about">
+{#            <a href="index.html" class="logo d-flex align-items-center">#}
+              <span class="sitename">Civic Connect</span>
+            </a>
+            <div class="footer-contact pt-3">
+              <p>Rasiya Nagar</p>
+              <p>Malappuram</p>
+              <p class="mt-3"><strong>Phone:</strong> <span>+91 9211834563</span></p>
+              <p><strong>Email:</strong> <span>admin@gmail.com</span></p>
+            </div>
+{#            <div class="social-links d-flex mt-4">#}
+{#              <a><i class="bi bi-twitter-x"></i></a>#}
+{#              <a><i class="bi bi-facebook"></i></a>#}
+{#              <a><i class="bi bi-instagram"></i></a>#}
+{#              <a><i class="bi bi-linkedin"></i></a>#}
+{#            </div>#}
+          </div>
+
+          <div class="col-lg-2 col-md-3 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_view_dept/#services">Departments</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_view_emergency/#services">Emergency</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_view_officer/#services">Officers</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_view_user/#services">Users</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_view_alerts/#services">Alerts</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-3 footer-links">
+            <h4>Admin Tools</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_change_password/#services">Change Password</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_view_complaints/#services">Complaints</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_view_user_feedback/#services">Feedback</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/admin_verify_akshaya/#services">Verify</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="/myapp/logout_get/">Logout</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-12 footer-newsletter">
+            <h4>System Updates</h4>
+            <p>Stay informed about system updates, new features, and important announcements!</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <div class="container text-center">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">Civic Connect</strong> <span>All Rights Reserved</span></p>
+        <div class="credits">
+          Designed by <a href="">TEAM CC</a>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
